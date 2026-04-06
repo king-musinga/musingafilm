@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <title>MusingaFilm - Premium Movie Streaming Platform</title>
+    <meta name="description" content="Stream the latest movies and entertainment on MusingaFilm. Premium cinematic experience with stunning visuals and smooth playback." />
+    <meta name="author" content="MusingaFilm" />
+    
+    <!-- Mobile-specific optimizations -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MusingaFilm" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <meta property="og:title" content="MusingaFilm - Premium Movie Streaming" />
+    <meta property="og:description" content="Your destination for the latest movies and entertainment" />
+    <meta property="og:type" content="website" />
+    <!-- <meta property="og:image" content="/og-image.png" /> -->
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- <meta name="twitter:site" content="@MusingaFilm" /> -->
+    <!-- <meta name="twitter:image" content="/og-image.png" /> -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=2" />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/favicon.svg?v=2" />
+  </head>
+
+  <body>
+    <style>
+      #mf-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 2147483647;
+        background: #000;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: opacity 520ms ease, visibility 520ms ease;
+        opacity: 1;
+        visibility: visible;
+      }
+
+      #mf-preloader.mf-hide {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      #mf-preloader .mf-shell {
+        width: min(520px, calc(100vw - 48px));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(18px);
+        padding: 22px 22px 18px;
+        box-shadow: 0 30px 120px rgba(0, 0, 0, 0.65);
+        position: relative;
+      }
+
+      #mf-preloader .mf-title {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        font-size: 34px;
+        line-height: 1.1;
+        text-align: center;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 1), rgba(168, 85, 247, 1));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      #mf-preloader .mf-sub {
+        margin-top: 6px;
+        text-align: center;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      #mf-preloader .mf-bar {
+        margin-top: 16px;
+        height: 7px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      #mf-preloader .mf-bar > span {
+        display: block;
+        height: 100%;
+        width: 45%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.95), rgba(168, 85, 247, 0.85));
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+        transform: translateX(-120%);
+        animation: mf-sweep 1.25s ease-in-out infinite;
+      }
+
+      #mf-preloader .mf-spinner {
+        margin: 16px auto 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        display: grid;
+        place-items: center;
+      }
+
+      #mf-preloader .mf-spinner::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: rgba(56, 189, 248, 0.8);
+        animation: mf-spin 1.1s linear infinite;
+        transform-origin: 50% 50%;
+      }
+
+      #mf-preloader .mf-cinematic {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -26px;
+        text-align: center;
+        font-size: 10px;
+        letter-spacing: 0.28em;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      #mf-preloader .mf-glow {
+        position: absolute;
+        inset: -40px;
+        background:
+          radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.20) 0%, transparent 55%),
+          radial-gradient(circle at 40% 65%, rgba(168, 85, 247, 0.18) 0%, transparent 60%),
+          linear-gradient(to bottom, #000, rgba(0, 0, 0, 0.92), #000);
+        pointer-events: none;
+      }
+
+      @keyframes mf-sweep {
+        0% {
+          transform: translateX(-120%);
+        }
+        100% {
+          transform: translateX(220%);
+        }
+      }
+
+      @keyframes mf-spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+
+    <div id="mf-preloader" aria-label="Loading">
+      <div class="mf-glow"></div>
+      <div class="mf-shell">
+        <div class="mf-title">MusingaFilms</div>
+        <div class="mf-sub">Loading experience</div>
+        <div class="mf-bar"><span></span></div>
+        <div class="mf-spinner"></div>
+        <div class="mf-cinematic">CINEMATIC MODE</div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

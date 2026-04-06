@@ -1,0 +1,313 @@
+/* Cross-platform mobile CSS fixes */
+
+/* iOS Safari specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* Prevent momentum scrolling */
+  .scroll-container {
+    -webkit-overflow-scrolling: auto;
+    overscroll-behavior: contain;
+  }
+  
+  /* Fix 100vh issue on iOS Safari */
+  .vh-100 {
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
+  }
+  
+  /* Prevent zoom on input focus */
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+  
+  /* Fix backdrop blur on iOS */
+  .backdrop-blur {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  
+  /* Fix sticky positioning */
+  .sticky-ios {
+    position: -webkit-sticky;
+    position: sticky;
+    top: env(safe-area-inset-top);
+  }
+}
+
+/* iPhone X+ notch support */
+@supports (padding: max(0px)) {
+  .safe-area-top {
+    padding-top: max(env(safe-area-inset-top), 20px);
+  }
+  
+  .safe-area-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 20px);
+  }
+  
+  .safe-area-left {
+    padding-left: max(env(safe-area-inset-left), 20px);
+  }
+  
+  .safe-area-right {
+    padding-right: max(env(safe-area-inset-right), 20px);
+  }
+}
+
+/* Android Chrome specific fixes */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: .001dpcm) {
+  /* Fix scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Fix address bar hiding */
+  body {
+    min-height: 100vh;
+    min-height: calc(var(--vh, 1vh) * 100);
+  }
+  
+  /* Fix tap highlight */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* WebView fixes */
+.webview {
+  /* Prevent elastic scrolling */
+  overflow: hidden;
+  height: 100vh;
+  height: calc(var(--vh, 1vh) * 100);
+}
+
+/* High DPI screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .retina {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi) {
+  .retina-3x {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Touch-friendly sizing */
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .touch-target-small {
+    min-height: 32px;
+    min-width: 32px;
+  }
+  
+  /* Increase touch targets for mobile */
+  button, a, input, select, textarea {
+    min-height: 44px;
+  }
+  
+  .carousel-item {
+    min-height: 200px;
+  }
+}
+
+/* Platform-specific adjustments */
+.platform-ios {
+  /* iOS specific */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.platform-android {
+  /* Android specific */
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.device-iphone {
+  /* iPhone specific */
+  font-size: 16px;
+}
+
+.device-ipad {
+  /* iPad specific */
+  font-size: 18px;
+}
+
+.browser-safari {
+  /* Safari specific */
+  -webkit-appearance: none;
+}
+
+.browser-chrome {
+  /* Chrome specific */
+  text-rendering: optimizeLegibility;
+}
+
+/* Responsive breakpoints for different devices */
+@media (max-width: 320px) {
+  /* Small phones */
+  .container {
+    padding: 8px;
+  }
+  
+  .movie-card {
+    width: 120px;
+    height: 180px;
+  }
+  
+  .header-logo {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 375px) {
+  /* iPhone SE, iPhone 12 mini */
+  .movie-card {
+    width: 140px;
+    height: 210px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 414px) {
+  /* iPhone 12, iPhone 12 Pro */
+  .movie-card {
+    width: 160px;
+    height: 240px;
+  }
+}
+
+@media (min-width: 415px) and (max-width: 768px) {
+  /* Larger phones, small tablets */
+  .movie-card {
+    width: 180px;
+    height: 270px;
+  }
+}
+
+/* Landscape orientation fixes */
+@media (orientation: landscape) and (max-height: 500px) {
+  .header {
+    height: 60px;
+  }
+  
+  .mobile-menu {
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+  
+  .carousel-container {
+    height: calc(100vh - 120px);
+  }
+}
+
+/* Portrait orientation */
+@media (orientation: portrait) {
+  .carousel-container {
+    padding-bottom: 20px;
+  }
+}
+
+/* Dark mode support for mobile */
+@media (prefers-color-scheme: dark) {
+  .mobile-theme-dark {
+    background-color: #000;
+    color: #fff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Performance optimizations for low-end devices */
+.low-performance {
+  /* Disable animations */
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  /* Simplify effects */
+  .backdrop-blur {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  /* Reduce shadows */
+  * {
+    box-shadow: none !important;
+  }
+}
+
+/* Network-aware optimizations */
+@media (prefers-reduced-data: reduce) {
+  /* Reduce data usage */
+  .auto-image {
+    content: attr(data-placeholder);
+  }
+  
+  .video-background {
+    display: none;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+@media (hover: none) and (pointer: coarse) {
+  /* Touch devices */
+  .hover-effect:hover {
+    transform: scale(1.05);
+  }
+  
+  .hover-effect:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Print styles for mobile */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-contrast: high) {
+  .high-contrast {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Custom scrollbar for mobile */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MusingaFilm - Premium Movie Streaming Platform</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="description" content="Stream the latest movies and entertainment on MusingaFilm. Premium cinematic experience with stunning visuals and smooth playback." />
+    <meta name="author" content="MusingaFilm" />
+
+    <meta property="og:title" content="MusingaFilm - Premium Movie Streaming" />
+    <meta property="og:description" content="Your destination for the latest movies and entertainment" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="mf-preloader" aria-hidden="true">
+      <div class="mf-preloader-inner">
+        <div class="mf-preloader-ring"></div>
+        <div class="mf-preloader-title">Musinga<span>Films</span></div>
+        <div class="mf-preloader-bar"><div class="mf-preloader-bar-fill"></div></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <style>
+      #mf-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: hsl(0 0% 4%);
+        transition: opacity 360ms ease;
+      }
+      #mf-preloader.mf-preloader-hide { opacity: 0; pointer-events: none; }
+      .mf-preloader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .mf-preloader-ring {
+        width: 84px;
+        height: 84px;
+        border-radius: 9999px;
+        border: 2px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+      .mf-preloader-ring:before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background: conic-gradient(from 180deg, rgba(0,0,0,0), rgba(56,189,248,0.95), rgba(168,85,247,0.9), rgba(0,0,0,0));
+        -webkit-mask: radial-gradient(circle, transparent 56%, #000 58%);
+        mask: radial-gradient(circle, transparent 56%, #000 58%);
+        animation: mfSpin 1.15s linear infinite;
+      }
+      .mf-preloader-ring:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 30% 30%, rgba(56,189,248,0.20), transparent 55%), radial-gradient(circle at 70% 70%, rgba(168,85,247,0.16), transparent 55%);
+        animation: mfPulse 1.4s ease-in-out infinite;
+      }
+      .mf-preloader-title {
+        margin-top: 18px;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: rgba(255,255,255,0.95);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .mf-preloader-title span { color: hsl(199 89% 48%); }
+      .mf-preloader-bar {
+        margin-top: 14px;
+        height: 2px;
+        width: 220px;
+        border-radius: 9999px;
+        background: rgba(255,255,255,0.10);
+        overflow: hidden;
+      }
+      .mf-preloader-bar-fill {
+        height: 100%;
+        width: 45%;
+        background: linear-gradient(90deg, hsl(199 89% 48%), hsl(271 81% 56%));
+        transform: translateX(-80%);
+        animation: mfSweep 1.0s ease-in-out infinite;
+      }
+      @keyframes mfSpin { to { transform: rotate(360deg); } }
+      @keyframes mfPulse { 50% { opacity: 0.55; } }
+      @keyframes mfSweep { 0% { transform: translateX(-80%); } 100% { transform: translateX(220%); } }
+    </style>
+  </body>
+</html>

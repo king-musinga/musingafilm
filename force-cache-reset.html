@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Force Cache Reset - Aggressive</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #1a1a1a; 
+            color: white; 
+            margin: 0; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+        }
+        .container { 
+            background: rgba(0,0,0,0.8); 
+            padding: 40px; 
+            border-radius: 12px; 
+            text-align: center; 
+            max-width: 600px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); 
+        }
+        h1 { color: #4CAF50; margin-bottom: 20px; }
+        .success { color: #4CAF50; }
+        .error { color: #F44336; }
+        .warning { color: #FFA726; }
+        .step { 
+            background: rgba(255,255,255,0.1); 
+            padding: 15px; 
+            margin: 10px 0; 
+            border-radius: 8px; 
+            border-left: 4px solid #4CAF50; 
+        }
+        .status { 
+            margin: 10px 0; 
+            padding: 15px; 
+            border-radius: 6px; 
+        }
+        .btn { 
+            background: #4CAF50; 
+            color: white; 
+            border: none; 
+            padding: 12px 24px; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            margin: 5px; 
+            font-size: 14px; 
+        }
+        .btn:hover { background: #45a049; }
+        .code { 
+            background: #2d3748; 
+            color: #f8f9fa; 
+            padding: 10px; 
+            border-radius: 4px; 
+            font-family: monospace; 
+            font-size: 12px; 
+        }
+        .result { 
+            margin: 10px 0; 
+            padding: 10px; 
+            border-radius: 6px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Aggressive Cache Reset</h1>
+        
+        <div class="step">
+            <h3>Step 1: Clear Browser Data</h3>
+            <p>Clearing all cached data including cookies, localStorage, and application cache...</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 2: Reset API Configuration</h3>
+            <p>Forcing browser to use new API configuration...</p>
+        </div>
+        
+        <div class="step">
+            <h3>Step 3: Test Connection</h3>
+            <p>Testing connection to backend server...</p>
+        </div>
+        
+        <div id="result" class="status">
+            <div class="step">
+                <h4>Processing...</h4>
+                <div class="result">
+                    <div id="status">Initializing...</div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px;">
+            <button class="btn" onclick="clearAllData()">Clear All Browser Data</button>
+            <button class="btn" onclick="testConnection()">Test API Connection</button>
+        </div>
+        
+        <div class="code">
+            <h4>Manual Steps:</h4>
+            <p>1. Close all browser windows</p>
+            <p>2. Open new browser window</p>
+            <p>3. Go to: http://localhost:5173</p>
+        </div>
+    </div>
+
+    <script>
+        async function clearAllData() {
+            // Clear localStorage
+            localStorage.clear();
+            
+            // Clear sessionStorage
+            sessionStorage.clear();
+            
+            // Clear IndexedDB (if applicable)
+            if ('indexedDB' in window) {
+                const databases = await indexedDB.databases();
+                for (const database of databases) {
+                    indexedDB.deleteDatabase(database.name);
+                }
+            }
+            
+            // Clear cookies
+            document.cookie.split(";").forEach(cookie => {
+                document.cookie = cookie + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/";
+            });
+            
+            updateStatus('success', 'All browser data cleared successfully!');
+            
+            // Reload page after 2 seconds
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
+        }
+        
+        async function testConnection() {
+            updateStatus('warning', 'Testing API connection...');
+            
+            try {
+                const response = await fetch('http://localhost:4001/health');
+                
+                if (response.ok) {
+                    updateStatus('success', '✅ API Connected Successfully!', {
+                        backendUrl: 'http://localhost:4001',
+                        frontendUrl: 'http://localhost:5173'
+                    });
+                } else {
+                    throw new Error('API not responding');
+                }
+            } catch (error) {
+                updateStatus('error', '❌ API Connection Failed', {
+                    error: error.message
+                });
+            }
+        }
+        
+        function updateStatus(type, message, details = {}) {
+            const resultDiv = document.getElementById('result');
+            const statusDiv = document.getElementById('status');
+            
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = `
+                <h4>${type === 'success' ? '✅' : type === 'error' ? '❌' : '⚠️'} ${message}</h4>
+                <div class="result">
+                    ${details.backendUrl ? `<p><strong>Backend URL:</strong> ${details.backendUrl}</p>` : ''}
+                    ${details.frontendUrl ? `<p><strong>Frontend URL:</strong> ${details.frontendUrl}</p>` : ''}
+                    ${details.error ? `<p><strong>Error:</strong> ${details.error}</p>` : ''}
+                </div>
+            `;
+        }
+        
+        // Auto-test on page load
+        window.addEventListener('load', () => {
+            setTimeout(testConnection, 1000);
+        });
+    </script>
+</body>
+</html>

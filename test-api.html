@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Configuration Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .status { padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { padding: 10px 20px; margin: 10px; border: none; border-radius: 4px; cursor: pointer; }
+        .primary { background: #007bff; color: white; }
+        .secondary { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h1>🔧 MusingaFilm API Test</h1>
+    
+    <div id="status" class="status info">
+        <h3>Testing API Configuration...</h3>
+        <p>Please wait while we check your connection...</p>
+    </div>
+
+    <div>
+        <button class="primary" onclick="testAPI()">Test API Connection</button>
+        <button class="secondary" onclick="openApp()">Open Cinema App</button>
+    </div>
+
+    <script>
+        async function testAPI() {
+            const statusDiv = document.getElementById('status');
+            
+            try {
+                statusDiv.className = 'status info';
+                statusDiv.innerHTML = '<h3>🔄 Testing API...</h3><p>Checking connection to backend...</p>';
+                
+                const response = await fetch('http://localhost:4001/health');
+                
+                if (response.ok) {
+                    statusDiv.className = 'status success';
+                    statusDiv.innerHTML = `
+                        <h3>✅ API Connected Successfully!</h3>
+                        <p><strong>Backend URL:</strong> http://localhost:4001</p>
+                        <p><strong>Status:</strong> Online and responding</p>
+                        <p><strong>Next:</strong> <a href="http://localhost:5173" target="_blank">Open Cinema App</a></p>
+                    `;
+                } else {
+                    throw new Error('API not responding');
+                }
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.innerHTML = `
+                    <h3>❌ API Connection Failed</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                    <p><strong>Backend URL:</strong> http://localhost:4001</p>
+                    <p><strong>Solution:</strong> Start the backend server</p>
+                    <p>Run: <code>cd "c:\\Users\\rwema thiery\\Desktop\\MY CINEMA\\server" && npm start</code></p>
+                `;
+            }
+        }
+        
+        function openApp() {
+            window.open('http://localhost:5173', '_blank');
+        }
+        
+        // Auto-test on page load
+        setTimeout(testAPI, 1000);
+    </script>
+</body>
+</html>
